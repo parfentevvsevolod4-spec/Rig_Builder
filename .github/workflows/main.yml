@@ -13,6 +13,12 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Enable ETC2/ASTC Compression in project.godot
+        run: |
+          if ! grep -q "import_etc2_astc" project.godot; then
+            printf '\n[rendering]\n\ntextures/vram_compression/import_etc2_astc=true\n' >> project.godot
+          fi
+
       - name: Setup Templates, Keystore & SDK Tools
         run: |
           mkdir -p /github/home/.local/share/godot/export_templates
@@ -24,7 +30,6 @@ jobs:
           SDKMANAGER=$(find / -name "sdkmanager" 2>/dev/null | head -n 1)
           SDK_DIR=$(echo "$SDKMANAGER" | sed 's|/cmdline-tools.*||')
 
-          echo "Real SDK_DIR: $SDK_DIR"
           yes | "$SDKMANAGER" --sdk_root="$SDK_DIR" "platform-tools" "build-tools;36.1.0" "platforms;android-36"
 
           mkdir -p /github/home/.config/godot
@@ -68,9 +73,10 @@ jobs:
           package/name="PC Builder"
           EOF
 
-      - name: Export APK
+      - name: Import Assets & Export APK
         run: |
           mkdir -p build
+          godot --headless --import
           godot --headless --verbose --export-debug "Android" build/game.apk
 
       - name: Upload APK
@@ -78,3 +84,4 @@ jobs:
         with:
           name: game-apk
           path: build/game.apk
+
