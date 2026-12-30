@@ -21,9 +21,11 @@ jobs:
           keytool -keyalg RSA -genkeypair -alias androiddebugkey -keypass android -keystore debug.keystore -storepass android -dname "CN=Android Debug,O=Android,C=US" -validity 9999 -deststoretype pkcs12
 
           JAVA_DIR=$(dirname $(dirname $(readlink -f $(which javac))))
-          SDK_DIR=$(dirname $(dirname $(find / -name "adb" 2>/dev/null | head -n 1)))
+          SDKMANAGER=$(find / -name "sdkmanager" 2>/dev/null | head -n 1)
+          SDK_DIR=$(echo "$SDKMANAGER" | sed 's|/cmdline-tools.*||')
 
-          yes | $SDK_DIR/cmdline-tools/latest/bin/sdkmanager --sdk_root="$SDK_DIR" "build-tools;36.1.0" "platforms;android-36" || yes | find "$SDK_DIR" -name "sdkmanager" -exec {} --sdk_root="$SDK_DIR" "build-tools;36.1.0" "platforms;android-36" \;
+          echo "Real SDK_DIR: $SDK_DIR"
+          yes | "$SDKMANAGER" --sdk_root="$SDK_DIR" "platform-tools" "build-tools;36.1.0" "platforms;android-36"
 
           mkdir -p /github/home/.config/godot
           cat << EOF > /github/home/.config/godot/editor_settings-4.8.tres
