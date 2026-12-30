@@ -13,8 +13,11 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Enable ETC2/ASTC Compression in project.godot
+      - name: Configure project.godot for Android
         run: |
+          if ! grep -q "config/icon=" project.godot; then
+            sed -i '/\[application\]/a config/icon="res://icon.png"' project.godot
+          fi
           if ! grep -q "import_etc2_astc" project.godot; then
             printf '\n[rendering]\n\ntextures/vram_compression/import_etc2_astc=true\n' >> project.godot
           fi
@@ -68,9 +71,10 @@ jobs:
           architectures/arm64-v8a=true
           keystore/debug="$GITHUB_WORKSPACE/debug.keystore"
           keystore/debug_user="android"
-          keystore/debug_password="android"
+          keystore/debug_pass="android"
           package/unique_name="com.rigstore.pcbuilder"
           package/name="PC Builder"
+          launcher_icons/main_192x192="res://icon.png"
           EOF
 
       - name: Import Assets & Export APK
@@ -84,4 +88,3 @@ jobs:
         with:
           name: game-apk
           path: build/game.apk
-
