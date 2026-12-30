@@ -1,0 +1,122 @@
+[gd_scene format=3 uid="uid://c42dyq04e8m6s"]
+
+[ext_resource type="Script" uid="uid://dt63m1xypaq8s" path="res://procedural_parts.gd" id="1_0xm2m"]
+[ext_resource type="Script" uid="uid://b5urie244hvqq" path="res://room_decor.gd" id="2_1bvp3"]
+[ext_resource type="Script" uid="uid://g0h106rwuppl" path="res://player.gd" id="2_h2yge"]
+[ext_resource type="Script" uid="uid://dpr0fn5ft3w67" path="res://storage_spawner.gd" id="3_1bvp3"]
+[ext_resource type="Script" uid="uid://beymvgy8htlt1" path="res://workbench.gd" id="5_lquwl"]
+[ext_resource type="Script" uid="uid://bhy2o43vkwhqy" path="res://game_manager.gd" id="6_7mycd"]
+
+[sub_resource type="Environment" id="Environment_fv1d5"]
+background_mode = 1
+background_color = Color(0.5973835, 0.72968405, 1, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_p2aa3"]
+albedo_color = Color(0.22745098, 0.23921569, 0.25882354, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_2uly2"]
+material = SubResource("StandardMaterial3D_p2aa3")
+size = Vector3(10, 0.2, 10)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_58fib"]
+size = Vector3(10, 0.2, 10)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_gnfwv"]
+albedo_color = Color(0.8392157, 0.8117647, 0.7607843, 1)
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_f0cdn"]
+
+[node name="Main" type="Node3D" unique_id=2096400194]
+script = ExtResource("1_0xm2m")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=510123292]
+environment = SubResource("Environment_fv1d5")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1522869549]
+transform = Transform3D(0.49999997, -0.61237246, 0.61237246, 0, 0.70710677, 0.70710677, -0.86602545, -0.35355335, 0.35355335, 0, 0, 0)
+
+[node name="Room" type="Node3D" parent="." unique_id=97303647]
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Room" unique_id=1533804401]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Room/StaticBody3D" unique_id=1313519380]
+mesh = SubResource("BoxMesh_2uly2")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Room/StaticBody3D/MeshInstance3D" unique_id=1536862094]
+shape = SubResource("BoxShape3D_58fib")
+
+[node name="Wall_North" type="CSGBox3D" parent="Room" unique_id=199471843]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, -5)
+use_collision = true
+size = Vector3(10, 3, 0.2)
+material = SubResource("StandardMaterial3D_gnfwv")
+
+[node name="Partition_Left" type="CSGBox3D" parent="Room" unique_id=1433038120]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 1.5, 0)
+use_collision = true
+size = Vector3(4, 3, 0.2)
+material = SubResource("StandardMaterial3D_gnfwv")
+
+[node name="Partition_Right" type="CSGBox3D" parent="Room" unique_id=1864821201]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.2, 1.5, 0)
+use_collision = true
+size = Vector3(2.4, 3, 0.2)
+material = SubResource("StandardMaterial3D_gnfwv")
+
+[node name="Wall_South" type="CSGBox3D" parent="Room" unique_id=1493408113]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 5)
+use_collision = true
+size = Vector3(10, 3, 0.2)
+material = SubResource("StandardMaterial3D_gnfwv")
+
+[node name="Wall_West" type="CSGBox3D" parent="Room" unique_id=23009082]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 1.5, 0)
+use_collision = true
+size = Vector3(0.2, 3, 10)
+material = SubResource("StandardMaterial3D_gnfwv")
+
+[node name="Wall_East" type="CSGBox3D" parent="Room" unique_id=1183042676]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 1.5, 5)
+use_collision = true
+size = Vector3(0.2, 3, 10)
+material = SubResource("StandardMaterial3D_gnfwv")
+
+[node name="Furniture" type="Node3D" parent="Room" unique_id=1874140248]
+
+[node name="Decor" type="Node3D" parent="Room" unique_id=64690845]
+script = ExtResource("2_1bvp3")
+
+[node name="StorageSpawner" type="Node3D" parent="Room" unique_id=70641404]
+script = ExtResource("3_1bvp3")
+
+[node name="Player" type="CharacterBody3D" parent="." unique_id=2037094550]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 2)
+script = ExtResource("2_h2yge")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Player" unique_id=262439794]
+shape = SubResource("CapsuleShape3D_f0cdn")
+
+[node name="Camera3D" type="Camera3D" parent="Player" unique_id=1429399307]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
+
+[node name="RayCast3D" type="RayCast3D" parent="Player/Camera3D" unique_id=602849812]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -2.5)
+target_position = Vector3(0, 0, -3)
+
+[node name="HandPoint" type="Marker3D" parent="Player/Camera3D" unique_id=2142568043]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.35, -0.25, -0.7)
+
+[node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=50283925]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+use_collision = true
+size = Vector3(20, 1, 20)
+
+[node name="Workbench" type="Node3D" parent="." unique_id=123416084]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 0.86, 3.1)
+script = ExtResource("5_lquwl")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Workbench" unique_id=2078627491 groups=["workbench"]]
+collision_layer = 2
+
+[node name="GameManager" type="Node" parent="." unique_id=1094168734]
+script = ExtResource("6_7mycd")
