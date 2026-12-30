@@ -27,7 +27,7 @@ jobs:
           mkdir -p /github/home/.local/share/godot/export_templates
           cp -r /root/.local/share/godot/export_templates/* /github/home/.local/share/godot/export_templates/
 
-          keytool -keyalg RSA -genkeypair -alias androiddebugkey -keypass android -keystore debug.keystore -storepass android -dname "CN=Android Debug,O=Android,C=US" -validity 9999 -deststoretype pkcs12
+          keytool -keyalg RSA -genkeypair -alias androiddebugkey -keypass android -keystore debug.keystore -storepass android -dname "CN=Android Debug,O=Android,C=US" -validity 9999 -storetype JKS
 
           JAVA_DIR=$(dirname $(dirname $(readlink -f $(which javac))))
           SDKMANAGER=$(find / -name "sdkmanager" 2>/dev/null | head -n 1)
@@ -71,7 +71,7 @@ jobs:
           architectures/arm64-v8a=true
           keystore/debug="$GITHUB_WORKSPACE/debug.keystore"
           keystore/debug_user="android"
-          keystore/debug_pass="android"
+          keystore/debug_password="android"
           package/unique_name="com.rigstore.pcbuilder"
           package/name="PC Builder"
           launcher_icons/main_192x192="res://icon.png"
